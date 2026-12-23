@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Sistema de Gestão de Pontos de Interesse - Polícia Federal">
-    <title>GeoPoints PF - Sistema de Mapeamento</title>
+    <meta name="description" content="Sistema de Gestão de Pontos de Interesse">
+    <title>GeoPoints - Sistema de Mapeamento</title>
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
             <div class="brand">
                 <i class="fas fa-map-marked-alt"></i>
                 <div>
-                    <h1>GeoPoints PF</h1>
+                    <h1>GeoPoints</h1>
                     <p>Sistema de Gestão de Pontos de Interesse</p>
                 </div>
             </div>
