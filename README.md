@@ -2,7 +2,7 @@
 
 Aplicação web para cadastrar, buscar e visualizar pontos de interesse em um mapa interativo do Distrito Federal. O back-end é uma API em Python com Flask, e o mapa usa JavaScript com Leaflet.
 
-Projeto de estudo, sem vínculo com nenhum órgão público. As categorias (delegacia, posto de fronteira, local de ocorrência, posto avançado e outros) simulam um cenário de segurança pública.
+Projeto de estudo. Parte do código foi fornecida pela Polícia Federal (SEGEO/DITEC), mas este não é um sistema oficial. As categorias (delegacia, posto de fronteira, local de ocorrência, posto avançado e outros) simulam um cenário de segurança pública.
 
 ## Funcionalidades
 
@@ -76,4 +76,4 @@ GeoPoints/
 
 ## Licença
 
-Consulte o arquivo [LICENSE](LICENSE).
+Licença MIT, com direitos autorais de SEGEO/DITEC/PF. Consulte o arquivo [LICENSE](LICENSE).
