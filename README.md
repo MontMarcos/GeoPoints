@@ -1,119 +1,79 @@
-# **🗺️ GeoPoints PF \- Sistema de Mapeamento de Pontos de Interesse**
+# GeoPoints
 
-Este repositório contém o código-fonte para o **GeoPoints PF**, um sistema de gerenciamento e visualização de Pontos de Interesse (POI) em um mapa interativo, desenvolvido com **Python (Flask)** para o *backend* e **JavaScript (Leaflet)** para o *frontend*.
+Aplicação web para cadastrar, buscar e visualizar pontos de interesse em um mapa interativo do Distrito Federal. O back-end é uma API em Python com Flask, e o mapa usa JavaScript com Leaflet.
 
-O projeto simula uma ferramenta interna utilizada pela Polícia Federal para georreferenciamento e análise de dados espaciais.
+Projeto de estudo, sem vínculo com nenhum órgão público. As categorias (delegacia, posto de fronteira, local de ocorrência, posto avançado e outros) simulam um cenário de segurança pública.
 
-![Descrição da Imagem](https://cdn.discordapp.com/attachments/1206426783570862134/1432765273399885925/image.png?ex=69023e24&is=6900eca4&hm=d1f18715466036b70e6a495c5bb022fe5b94f1716048111a4473fd93fedc9ce7)
+## Funcionalidades
 
-## **🌟 Melhoria Implementada: Edição de Pontos de Interesse no Mapa**
+- Cadastro de pontos com um clique no mapa
+- Exclusão de pontos
+- Filtro por categoria e busca por nome ou descrição
+- Contagem de pontos por categoria
+- Exportação dos pontos em GeoJSON
+- Busca de pontos próximos a uma coordenada, com distância calculada pela fórmula de Haversine (disponível só na API)
+- Validação dos dados: campos obrigatórios, categoria, tamanho dos textos e limites geográficos do DF
 
-Para esta candidatura, a funcionalidade adicionada foi a **Edição de Pontos de Interesse (POIs) diretamente pelo *popup* do mapa**.
+## Tecnologias
 
-Anteriormente, o *popup* de um ponto só permitia a visualização de dados e a exclusão. Com a alteração, o usuário agora pode:
+- **Back-end:** Python, Flask e SQLite
+- **Front-end:** JavaScript, HTML, CSS e Leaflet
+- **Mapa:** OpenStreetMap
 
-1. Clicar em um ponto existente.  
-2. Clicar em um novo botão "📝 **Editar Ponto**" (a ser implementado no mapa.js).  
-3. Um formulário é carregado dentro do *popup*, permitindo alterar o **Nome**, a **Descrição** e a **Categoria** do POI.  
-4. O formulário utiliza uma nova rota de API (*endpoint*) no *backend* para persistir as alterações no banco de dados SQLite.
+## Como executar
 
-### **🎯 Por que esta Melhoria? (Alinhamento com a Vaga)**
+Pré-requisitos: Python 3.10 ou superior e Git.
 
-A escolha desta melhoria foi motivada por três fatores, alinhados com os objetivos de um estágio no SEGEO/DITEC/PF:
+```bash
+git clone https://github.com/MontMarcos/GeoPoints.git
+cd GeoPoints
+python -m venv .venv
+source .venv/bin/activate    # no Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python route.py
+```
 
-1. **Usabilidade e Produtividade (Foco na Tarefa):** A capacidade de editar informações no local aumenta a usabilidade do mapa. Em um contexto operacional da PF, a agilidade na atualização de dados georreferenciados é crucial.  
-2. **Integração *Full Stack*:** A implementação exigiu modificações em todas as camadas do sistema:  
-   * **Frontend (JavaScript/HTML):** Criação da interface de edição no *popup* (mapa.js, mapa.tpl).  
-   * **Backend (Python/Flask):** Criação do método para atualizar dados no banco (data.py) e exposição de uma nova rota na API (controller.py, route.py).  
-3. **Habilidade Técnica:** Demonstra proficiência em:  
-   * Conhecimento de **JavaScript** e manipulação de eventos (requisito da vaga).  
-   * Comunicação **Assíncrona (Fetch API)** para requisições de atualização.  
-   * Design de *endpoints* **RESTful** no **Flask** (conhecimento de Python e framework web é um diferencial).  
-   * Consultas e atualizações no **SQLite** (gerenciado pela classe Database).
+Acesse `http://localhost:8083`. O mapa precisa de internet para carregar.
 
-### **🛠️ Passos de Implementação (Alterações Principais)**
+O servidor inicia em modo de depuração e aceita conexões da rede local. Use apenas para desenvolvimento.
 
-1. **data/data.py (Database Class):**  
-   * Será necessário adicionar o método atualizar\_ponto(self, ponto\_id, nome, descricao, categoria) para executar a *query* UPDATE no SQLite.  
-   * *Exemplo de Query:* UPDATE pontos SET nome \= ?, descricao \= ?, categoria \= ? WHERE id \= ?  
-2. **controller/controller.py (Aplication Class):**  
-   * Adicionar o método api\_atualizar\_ponto(self, ponto\_id) para:  
-     * Receber os dados do request.get\_json().  
-     * Validar coordenadas e limites (já há lógica de validação de limites e categorias implementada).  
-     * Chamar o método db.atualizar\_ponto().  
-     * Retornar uma resposta JSON adequada (Status 200/400/404).  
-3. **route.py (Flask Routes):**  
-   * Adicionar a rota para manipulação da edição:  
-     Python  
-     @app.route('/api/pontos/\<int:ponto\_id\>', methods=\['PUT'\])  
-     def atualizar\_ponto(ponto\_id):  
-         return aplication.api\_atualizar\_ponto(ponto\_id)
+## API
 
-   * *Nota: O método HTTP PUT é ideal para a atualização completa de recursos (POIs).*  
-4. **mapa.js (Frontend Logic):**  
-   * Modificar createPopupContent(ponto) para incluir o botão de edição.  
-   * Implementar a função showEditPointForm(ponto) para carregar a interface de edição dentro do *popup*.  
-   * Implementar a função submitEditPoint(event, pontoId) para enviar os dados do formulário via fetch com o método PUT.
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/api/pontos` | Lista os pontos (filtros opcionais: `categoria` e `busca`) |
+| POST | `/api/pontos` | Cadastra um ponto |
+| GET | `/api/pontos/<id>` | Retorna um ponto |
+| DELETE | `/api/pontos/<id>` | Exclui um ponto |
+| GET | `/api/pontos/proximos` | Lista pontos próximos (`lat` e `lng` obrigatórios; `raio` em metros, padrão 1000) |
+| GET | `/api/pontos/export/geojson` | Exporta todos os pontos em GeoJSON |
+| GET | `/api/estatisticas` | Retorna o total de pontos por categoria |
 
----
+Exemplo de cadastro:
 
-## **💻 Configuração e Execução**
+```bash
+curl -X POST http://localhost:8083/api/pontos \
+  -H "Content-Type: application/json" \
+  -d '{"nome": "Ponto de teste", "latitude": -15.7939, "longitude": -47.8828, "categoria": "outros"}'
+```
 
-O projeto é baseado em Python (Flask) e utiliza SQLite para persistência de dados.
+## Estrutura
 
-### **Pré-requisitos**
+```
+GeoPoints/
+├── controller/controller.py   # Regras e respostas da API
+├── data/data.py               # Acesso ao SQLite
+├── utils/geo_utils.py         # Cálculo de distâncias
+├── static/                    # CSS, JavaScript e imagens
+├── views/mapa.tpl             # Página do mapa
+└── route.py                   # Rotas e inicialização
+```
 
-* Conhecimento básico de Python, JavaScript, CSS e HTML (requisitos da vaga)  
-* Python 3.x  
-* Flask (assumido como dependência)
+## Próximos passos
 
----
-### **Passos**
+- Editar pontos pela API e pelo mapa
+- Adicionar testes automatizados
 
-1. **Clone o repositório:**  
-   Bash  
-   git clone https://github.com/MontMarcos/GeoPoints.git  
-   cd GeoPoints
+## Licença
 
-2. **Crie e ative o ambiente virtual (.venv):**  
-   Bash  
-   python \-m venv .venv  
-   source .venv/bin/activate    
-
-3. **Instale as dependências:**  
-   Bash  
-   pip install -r requirements.txt
-
-4. **Execute a aplicação:**  
-   Bash  
-   python route.py
-
-5. Acesse:  
-   A aplicação estará disponível em na porta 8083
-
----
-
-## **📁 Estrutura do Projeto**
-
-A estrutura segue o padrão do Flask e está bem organizada:
-
-ESTAGIA\_PROJETO/  
-├── .venv/                         \# Ambiente virtual Python  
-├── controller/  
-│   ├── controller.py              \# Lógica de negócio (API e Renderização)  
-│   └── ...  
-├── data/  
-│   └── data.py                    \# Camada de Acesso a Dados (SQLite)  
-├── static/  
-│   ├── css/  
-│   │   └── styles.css             \# Estilos CSS  
-│   └── js/  
-│       └── mapa.js                \# Lógica Frontend (Leaflet, AJAX)  
-├── views/  
-│   └── mapa.tpl                   \# Template HTML (Jinja2)  
-├── pontos_interesse.db            \# Banco de dados SQLite  
-└── route.py                       \# Configuração e Rotas do Flask
-
----
-
-Deseja que eu elabore o código Python (controller.py, data.py, route.py) e JavaScript (mapa.js) necessário para implementar essa funcionalidade de edição?
+Consulte o arquivo [LICENSE](LICENSE).
