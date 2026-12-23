@@ -14,6 +14,14 @@ Projeto de estudo. Parte do código foi fornecida pela Polícia Federal (SEGEO/D
 - Busca de pontos próximos a uma coordenada, com distância calculada pela fórmula de Haversine (disponível só na API)
 - Validação dos dados: campos obrigatórios, categoria, tamanho dos textos e limites geográficos do DF
 
+## O que eu desenvolvi
+
+A partir do código fornecido, implementei:
+
+- Busca de pontos próximos, com cálculo de distância pela fórmula de Haversine
+- Exportação dos pontos em GeoJSON
+- Estatísticas por categoria
+
 ## Tecnologias
 
 - **Back-end:** Python, Flask e SQLite
